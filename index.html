@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukul | Backend Engineer | Control Center</title>
+    <meta name="description" content="Portfolio of Mukul, B.Tech 3rd year student and Backend Engineer at Spirehub.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-glow"></div>
+
+    <!-- Animated Background Grid / Particles -->
+    <div class="bg-particles" id="particles-container"></div>
+    
+    <!-- Boot Sequence Overlay -->
+    <div id="boot-sequence" class="boot-overlay">
+        <div class="terminal-content">
+            <div id="boot-text"></div>
+            <div class="cursor"></div>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="app-container" class="hidden">
+        
+        <!-- Navigation -->
+        <nav class="glass-nav">
+            <div class="nav-brand">
+                <i class="ph ph-terminal-window"></i>
+                <span>sys.mukul</span>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="ph ph-list"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#projects">Services</a></li>
+                <li><a href="#tech-stack">Stack</a></li>
+                <li><a href="#api">API Explorer</a></li>
+
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Command Palette (Hidden) -->
+        <div id="command-palette" class="palette-overlay hidden">
+            <div class="palette-container glass-card">
+                <div class="palette-header">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="palette-input" placeholder="Type a command or search... (e.g., sudo deploy)">
+                    <span class="esc-hint">ESC</span>
+                </div>
+                <div class="palette-results">
+                    <div class="palette-item" data-action="home"><span>Go to Home</span> <span class="shortcut">G H</span></div>
+                    <div class="palette-item" data-action="api"><span>Explore APIs</span> <span class="shortcut">G A</span></div>
+                    <div class="palette-item" data-action="theme"><span>Toggle Theme</span> <span class="shortcut">Ctrl T</span></div>
+                    <div class="palette-item" data-action="deploy"><span>Deploy to Production</span> <span class="shortcut">sudo deploy</span></div>
+                </div>
+            </div>
+        </div>
+
+        <main>
+            <!-- Hero Section -->
+            <section id="home" class="hero section-reveal">
+                <div class="hero-content">
+                    <div class="status-badge">
+                        <span class="status-dot green"></span>
+                        System Online - All Services Operational
+                    </div>
+                    <h1 class="glitch-text" data-text="Mukul">Mukul Angira</h1>
+                    <h2 class="subtitle">
+                        Backend Engineer<span class="accent"></span><br>
+                        B.Tech 3rd Year
+                    </h2>
+                    <p class="hero-desc">
+                        Building scalable APIs, distributed systems, and production-ready software architecture.
+                    </p>
+                    <div class="hero-cta">
+
+                        <a href="#api" class="btn btn-outline">
+                            <i class="ph ph-code"></i> Explore APIs
+                        </a>
+                    </div>
+                </div>
+                <!-- Abstract 3D / Network Graphic (CSS only) -->
+                <div class="hero-graphic">
+                    <div class="node central-node">API Gateway</div>
+                    <div class="node sub-node s1">Auth</div>
+                    <div class="node sub-node s2">DB</div>
+                    <div class="node sub-node s3">Cache</div>
+                    <div class="network-lines"></div>
+                </div>
+            </section>
+
+            <!-- Infinite Marquee of Technologies -->
+            <div class="tech-marquee-container">
+                <div class="tech-marquee">
+                    <div class="marquee-item"><i class="ph ph-file-code"></i> Python</div>
+                    <div class="marquee-item"><i class="ph ph-hexagon"></i> Node.js</div>
+                    <div class="marquee-item"><i class="ph ph-database"></i> MongoDB</div>
+                    <div class="marquee-item"><i class="ph ph-lightning"></i> Redis</div>
+                    <div class="marquee-item"><i class="ph ph-rocket"></i> FastAPI</div>
+                    <div class="marquee-item"><i class="ph ph-hard-drives"></i> Docker</div>
+                    <div class="marquee-item"><i class="ph ph-database"></i> PostgreSQL</div>
+                    <div class="marquee-item"><i class="ph ph-cloud"></i> AWS</div>
+                    <div class="marquee-item"><i class="ph ph-cube"></i> Kubernetes</div>
+                    <!-- Duplicate for infinite scrolling -->
+                    <div class="marquee-item"><i class="ph ph-file-code"></i> Python</div>
+                    <div class="marquee-item"><i class="ph ph-hexagon"></i> Node.js</div>
+                    <div class="marquee-item"><i class="ph ph-database"></i> MongoDB</div>
+                    <div class="marquee-item"><i class="ph ph-lightning"></i> Redis</div>
+                    <div class="marquee-item"><i class="ph ph-rocket"></i> FastAPI</div>
+                    <div class="marquee-item"><i class="ph ph-hard-drives"></i> Docker</div>
+                    <div class="marquee-item"><i class="ph ph-database"></i> PostgreSQL</div>
+                    <div class="marquee-item"><i class="ph ph-cloud"></i> AWS</div>
+                    <div class="marquee-item"><i class="ph ph-cube"></i> Kubernetes</div>
+                </div>
+            </div>
+
+            <!-- About / System Overview -->
+            <section id="about" class="system-overview section-reveal">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="prompt">></span> ./system_status.sh</h2>
+                </div>
+                
+                <div class="overview-grid">
+                    <div class="glass-card status-card">
+                        <h3>Infrastructure Status</h3>
+                        <div class="status-item">
+                            <span>Server Status</span>
+                            <span class="badge green">Online</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Database</span>
+                            <span class="badge green">Connected</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Cache</span>
+                            <span class="badge green">Healthy</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Deployment</span>
+                            <span class="badge purple">Active</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Role</span>
+                            <span class="badge blue">Backend Developer</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Education</span>
+                            <span class="badge blue">B.Tech 3rd Year</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card server-rack">
+                        <div class="rack-unit active">
+                            <div class="lights"><span class="blink"></span><span></span><span></span></div>
+                            <div class="label">NODE-01 // PRODUCTION</div>
+                        </div>
+                        <div class="rack-unit active">
+                            <div class="lights"><span class="blink fast"></span><span></span><span class="blink"></span></div>
+                            <div class="label">DB-MASTER // MONGODB</div>
+                        </div>
+                        <div class="rack-unit">
+                            <div class="lights"><span class="red"></span><span></span><span></span></div>
+                            <div class="label">WORKER-01 // STANDBY</div>
+                        </div>
+                        <div class="rack-unit active">
+                            <div class="lights"><span class="blink"></span><span class="blink fast"></span><span></span></div>
+                            <div class="label">CACHE // REDIS</div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card focus-card">
+                        <h3>Backend Focus</h3>
+                        <div class="tag-cloud">
+                            <span class="tag">Python</span>
+                            <span class="tag">FastAPI</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MongoDB</span>
+                            <span class="tag">Redis</span>
+                            <span class="tag">JWT</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">REST APIs</span>
+                            <span class="tag">Async Programming</span>
+                            <span class="tag">System Design</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Projects as Microservices -->
+            <section id="projects" class="projects section-reveal">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="prompt">></span> docker ps -a</h2>
+                    <p class="section-subtitle">Deployed Services & APIs</p>
+                </div>
+                
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="glass-card service-card">
+                        <div class="service-header">
+                            <h3>CRM Task Tracker API</h3>
+                            <span class="status-indicator green">Completed</span>
+                        </div>
+                        <div class="service-metrics">
+                            <div class="metric"><span>Latency:</span> <strong>12ms</strong></div>
+                            <div class="metric"><span>Uptime:</span> <strong>99.99%</strong></div>
+                        </div>
+                        <p class="service-desc">A production-ready CRM backend system built with FastAPI + MongoDB (Beanie ODM) that manages users, tasks, leads, deals, pipelines, notifications, activities, and audit logs with a scalable architecture.
+
+This project demonstrates a real-world SaaS CRM backend design with proper authentication, role-based access control, and enterprise-level logging.</p>
+                        <div class="service-stack">
+                            <span>python</span><span>FastApi</span><span>MongoDB</span>
+                        </div>
+                        <div class="service-actions">
+                            <button class="btn btn-sm btn-outline"><i class="ph ph-tree-structure"></i> Arch</button>
+                            <button class="btn btn-sm btn-outline"><i class="ph ph-file-code"></i> Docs</button>
+                            <a href="https://github.com/Macangira/CRM_Task_Tracker" target="_blank" rel="noopener noreferrer"><button class="btn btn-sm btn-outline"><i class="ph ph-github-logo"></i> Repo</button></a>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="glass-card service-card">
+                        <div class="service-header">
+                            <h3>BLOG API</h3>
+                            <span class="status-indicator green">Completed</span>
+                        </div>
+                        <div class="service-metrics">
+                            <div class="metric"><span>Latency:</span> <strong>8ms</strong></div>
+                            <div class="metric"><span>Uptime:</span> <strong>99.95%</strong></div>
+                        </div>
+                        <p class="service-desc">A scalable and production-ready Blog REST API built with FastAPI featuring JWT authentication, role-based access control, MongoDB (Beanie ODM), comments, likes, bookmarks, notifications, WebSockets, scheduled publishing, and clean architecture.</p>
+                        <div class="service-stack">
+                            <span>FastAPI</span><span>WebSockets</span><span>Redis</span>
+                        </div>
+                        <div class="service-actions">
+                            <button class="btn btn-sm btn-outline"><i class="ph ph-tree-structure"></i> Arch</button>
+                            <button class="btn btn-sm btn-outline"><i class="ph ph-file-code"></i> Docs</button>
+                            <a href="https://github.com/Macangira/Blooger-API" target="_blank" rel="noopener noreferrer"><button class="btn btn-sm btn-outline"><i class="ph ph-github-logo"></i> Repo</button></a>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="glass-card service-card">
+                        <div class="service-header">
+                            <h3>E-commerce Website API</h3>
+                            <span class="status-indicator purple">Working</span>
+                        </div>
+                        <div class="service-metrics">
+                            <div class="metric"><span>Latency:</span> <strong>25ms</strong></div>
+                            <div class="metric"><span>Uptime:</span> <strong>99.9%</strong></div>
+                        </div>
+                        <p class="service-desc">A scalable and production-ready E-commerce REST API built to power modern online shopping platforms. It provides secure authentication, product management, shopping cart, order processing, payment integration, inventory management, and role-based access control while following clean architecture and RESTful best practices.</p>
+                        <div class="service-stack">
+                            <span>Python</span><span>PostgreSQL</span><span>Docker</span>
+                        </div>
+                        <div class="service-actions">
+                            <button class="btn btn-sm btn-outline"><i class="ph ph-tree-structure"></i> Arch</button>
+                            <button class="btn btn-sm btn-outline"><i class="ph ph-file-code"></i> Docs</button>
+                            <button class="btn btn-sm btn-outline"><i class="ph ph-github-logo"></i> Repo</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tech Stack Layers -->
+            <section id="tech-stack" class="tech-stack section-reveal">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="prompt">></span> tree ./infrastructure</h2>
+                </div>
+                
+                <div class="stack-layers">
+                    <div class="layer glass-card" data-layer="frontend">
+                        <div class="layer-title"><i class="ph ph-browser"></i> Client Layer</div>
+                        <div class="layer-content">HTML5, CSS3/Tailwind, JavaScript (ES6+), React.js</div>
+                    </div>
+                    <div class="layer glass-card" data-layer="gateway">
+                        <div class="layer-title"><i class="ph ph-router"></i> API Gateway Layer</div>
+                        <div class="layer-content">Nginx, RESTful APIs, GraphQL, Rate Limiting</div>
+                    </div>
+                    <div class="layer glass-card" data-layer="backend">
+                        <div class="layer-title"><i class="ph ph-terminal-window"></i> Application Layer</div>
+                        <div class="layer-content">Node.js, Express, Python, FastAPI, Asyncio</div>
+                    </div>
+                    <div class="layer glass-card" data-layer="cache">
+                        <div class="layer-title"><i class="ph ph-lightning"></i> Caching Layer</div>
+                        <div class="layer-content">Redis, In-memory caching, CDN</div>
+                    </div>
+                    <div class="layer glass-card" data-layer="database">
+                        <div class="layer-title"><i class="ph ph-database"></i> Persistence Layer</div>
+                        <div class="layer-content">MongoDB, PostgreSQL, MySQL</div>
+                    </div>
+                    <div class="layer glass-card" data-layer="devops">
+                        <div class="layer-title"><i class="ph ph-hard-drives"></i> Deployment Layer</div>
+                        <div class="layer-content">Docker, Linux, Git, GitHub Actions, AWS/GCP</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Explorer -->
+            <section id="api" class="api-explorer section-reveal">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="prompt">></span> curl -X GET api.mukul.dev</h2>
+                    <p class="section-subtitle">Interactive API Documentation</p>
+                </div>
+                
+                <div class="api-container glass-card">
+                    <div class="api-sidebar">
+                        <h4>Endpoints</h4>
+                        <ul class="endpoint-list">
+                            <li class="active" data-endpoint="get-user"><span class="method get">GET</span> /users/me</li>
+                            <li data-endpoint="post-auth"><span class="method post">POST</span> /auth/login</li>
+                            <li data-endpoint="get-stats"><span class="method get">GET</span> /system/stats</li>
+                            <li data-endpoint="post-deploy"><span class="method post">POST</span> /deploy</li>
+                        </ul>
+                    </div>
+                    <div class="api-content">
+                        <div class="api-header">
+                            <span class="method get" id="current-method">GET</span>
+                            <span class="url">https://api.mukul.dev<span id="current-url">/users/me</span></span>
+                            <button class="btn btn-sm btn-primary" id="send-request">Send Request</button>
+                        </div>
+                        
+                        <div class="api-details">
+                            <div class="tabs">
+                                <button class="tab active" data-tab="headers">Headers</button>
+                                <button class="tab" data-tab="body">Body</button>
+                            </div>
+                            <div class="tab-content active" id="tab-headers">
+                                <pre><code>Authorization: Bearer jwt_token_here
+Content-Type: application/json</code></pre>
+                            </div>
+                            <div class="tab-content" id="tab-body">
+                                <pre><code>// No body required for this GET request</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="api-response">
+                            <div class="response-header">
+                                <span>Response</span>
+                                <span class="status-code green" id="response-status">200 OK</span>
+                                <span class="latency" id="response-latency">14ms</span>
+                            </div>
+                            <pre><code id="response-body" class="json">{
+  "id": "747927482ewf483",
+  "name": "Mukul",
+  "role": "Backend Engineer",
+  "education": "B.Tech 3rd Year",
+  "skills": ["Python", "Node.js", "MongoDB"],
+  "status": "Active"
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Timeline -->
+            <section id="timeline" class="timeline section-reveal">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="prompt">></span> git log --oneline</h2>
+                    <p class="section-subtitle">Deployment History</p>
+                </div>
+                
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot blink"></div>
+                        <div class="glass-card timeline-content">
+                            <span class="time">HEAD -> master</span>
+                            <h3>Current Focus: Scalable Backend Systems</h3>
+                            <p>Architecting robust backend services at Spirehub, focusing on high availability, low latency, and scalable data processing.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card timeline-content">
+                            <span class="time">v3.0.0</span>
+                            <h3>Real-time Applications & Async</h3>
+                            <p>Mastered WebSockets and asynchronous programming using Python (FastAPI/Asyncio) and Node.js for real-time data streaming.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card timeline-content">
+                            <span class="time">v2.1.0</span>
+                            <h3>Authentication & Security</h3>
+                            <p>Implemented robust JWT authentication, OAuth flows, and secured REST APIs against common vulnerabilities.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card timeline-content">
+                            <span class="time">v2.0.0</span>
+                            <h3>Database & NoSQL (MongoDB)</h3>
+                            <p>Transitioned into advanced database management, designing efficient schemas and mastering aggregation pipelines in MongoDB.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card timeline-content">
+                            <span class="time">v1.5.0</span>
+                            <h3>Learned FastAPI & Node.js</h3>
+                            <p>Expanded backend stack to include high-performance frameworks like FastAPI for Python and Express for Node.js.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card timeline-content">
+                            <span class="time">v1.0.0</span>
+                            <h3>Built First REST APIs</h3>
+                            <p>Started the backend journey by understanding client-server architecture, HTTP protocols, and building basic CRUD APIs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="glass-card timeline-content">
+                            <span class="time">init</span>
+                            <h3>Started Programming</h3>
+                            <p>B.Tech Computer Science journey begins. Explored foundational programming concepts and data structures.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements -->
+            <section class="achievements section-reveal">
+                <div class="achievements-grid">
+                    <div class="glass-card achievement">
+                        <div class="val">250+</div>
+                        <div class="label">API Endpoints Built</div>
+                    </div>
+
+                    <div class="glass-card achievement">
+                        <div class="val">100K+</div>
+                        <div class="label">Requests Handled (Demo)</div>
+                    </div>
+                    <div class="glass-card achievement">
+                        <div class="val">99.9%</div>
+                        <div class="label">Code Quality</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact / Terminal -->
+            <section id="contact" class="contact section-reveal">
+                <div class="section-header">
+                    <h2 class="section-title"><span class="prompt">></span> ssh mukul@production</h2>
+                    <p class="section-subtitle">Server Connection Panel</p>
+                </div>
+                
+                <div class="terminal-contact glass-card">
+                    <div class="term-header">
+                        <div class="mac-btns"><span></span><span></span><span></span></div>
+                        <div class="term-title">mukul@server:~</div>
+                    </div>
+                    <div class="term-body" id="contact-term-body">
+                        <div class="line">Welcome to Mukul OS v2.0.24</div>
+                        <div class="line">Type <span class="highlight">'connect developer'</span> to establish a secure link.</div>
+                        <div class="input-line">
+                            <span class="prompt">mukul@server:~$</span>
+                            <input type="text" id="contact-input" autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                    <div class="contact-links hidden" id="contact-links">
+                        <div class="line success">Connection Established. Auth Success.</div>
+                        <div class="line">Available protocols:</div>
+                        <div class="social-grid">
+                            <a href="#" class="social-btn"><i class="ph ph-envelope-simple"></i> Email</a>
+                            <a href="#" class="social-btn"><i class="ph ph-linkedin-logo"></i> LinkedIn</a>
+                            <a href="#" class="social-btn"><i class="ph ph-github-logo"></i> GitHub</a>
+                            <a href="#" class="social-btn"><i class="ph ph-file-pdf"></i> Resume</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="glass-footer">
+            <div class="footer-logs" id="footer-logs">
+                <!-- Auto scrolling logs will appear here -->
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mukul. All Systems Operational. <span class="dim">Press Ctrl+K for Command Palette.</span></p>
+            </div>
+        </footer>
+
+        <!-- Easter Egg Deploy Overlay -->
+        <div id="deploy-overlay" class="hidden">
+            <div class="deploy-content">
+                <i class="ph ph-rocket-launch rocket-icon"></i>
+                <h2>DEPLOYING TO PRODUCTION</h2>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <div class="deploy-logs" id="deploy-logs-container"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
